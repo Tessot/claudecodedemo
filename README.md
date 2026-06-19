@@ -46,6 +46,14 @@ The API runs at `http://127.0.0.1:5001`.
 | `/api/health`    | Health check                         |
 | `/api/anomalies` | FEDFUNDS series + detected anomalies |
 
+#### Backend environment variables
+
+| Variable        | Default                 | Description                                                                                  |
+| --------------- | ----------------------- | -------------------------------------------------------------------------------------------- |
+| `FRED_API_KEY`  | _(required)_            | Your FRED API key.                                                                           |
+| `FLASK_DEBUG`   | _(off)_                 | Set to `1` to enable Flask's debug server **locally only**. Never enable in production.      |
+| `CORS_ORIGINS`  | `http://localhost:5173` | Comma-separated list of origins allowed to call the API.                                     |
+
 ### 3. Frontend
 
 ```bash
@@ -56,6 +64,12 @@ npm run dev
 
 Vite serves the dashboard (default `http://localhost:5173`).
 
-## Notes
+## Security notes
 
 - The `.env` file holds your FRED API key and is git-ignored — never commit it.
+- Flask debug mode is **off by default** and gated behind `FLASK_DEBUG`. Leave it
+  off anywhere reachable from the network — the interactive debugger allows
+  arbitrary code execution.
+- CORS is restricted to `CORS_ORIGINS` (the Vite dev server by default) rather
+  than being open to all origins.
+- Dependency versions in `requirements.txt` are pinned for reproducible installs.
